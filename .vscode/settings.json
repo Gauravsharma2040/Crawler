@@ -1,0 +1,6 @@
+{
+  "clangd.arguments": [
+    "--query-driver=C:/msys64/*/bin/*,/usr/bin/g++"
+  ],
+  "C_Cpp.intelliSenseEngine": "disabled"
+}

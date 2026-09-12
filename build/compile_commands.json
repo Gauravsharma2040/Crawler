@@ -1,0 +1,14 @@
+[
+{
+  "directory": "/mnt/c/Users/Asus/Desktop/Crawler/build",
+  "command": "/usr/bin/c++  -I/mnt/c/Users/Asus/Desktop/Crawler/include -I/mnt/c/Users/Asus/Desktop/Crawler/src -O3 -DNDEBUG -O3 -flto -march=native -DNDEBUG -std=gnu++20 -o CMakeFiles/crawler.dir/src/main.cpp.o -c /mnt/c/Users/Asus/Desktop/Crawler/src/main.cpp",
+  "file": "/mnt/c/Users/Asus/Desktop/Crawler/src/main.cpp",
+  "output": "CMakeFiles/crawler.dir/src/main.cpp.o"
+},
+{
+  "directory": "/mnt/c/Users/Asus/Desktop/Crawler/build",
+  "command": "/usr/bin/c++  -I/mnt/c/Users/Asus/Desktop/Crawler/include -I/mnt/c/Users/Asus/Desktop/Crawler/src -O3 -DNDEBUG -O3 -flto -march=native -DNDEBUG -std=gnu++20 -o CMakeFiles/crawler.dir/src/net/multi_http_client.cpp.o -c /mnt/c/Users/Asus/Desktop/Crawler/src/net/multi_http_client.cpp",
+  "file": "/mnt/c/Users/Asus/Desktop/Crawler/src/net/multi_http_client.cpp",
+  "output": "CMakeFiles/crawler.dir/src/net/multi_http_client.cpp.o"
+}
+]

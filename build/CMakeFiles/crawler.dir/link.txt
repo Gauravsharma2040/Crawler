@@ -1,0 +1,1 @@
+/usr/bin/c++ -O3 -DNDEBUG -O3 -flto -march=native -DNDEBUG  -flto CMakeFiles/crawler.dir/src/main.cpp.o CMakeFiles/crawler.dir/src/net/multi_http_client.cpp.o -o crawler  /usr/lib/x86_64-linux-gnu/libcurl.so 
