@@ -1,0 +1,12 @@
+# Deprecated: www.scrapethissite.com hashes to shard 2. Use benchmark-shard0-seeds.txt.
+https://www.scrapethissite.com/pages/
+https://www.scrapethissite.com/pages/forms/ajax-javascript-example/?page=1
+https://www.scrapethissite.com/pages/forms/ajax-javascript-example/?page=2
+https://www.scrapethissite.com/pages/forms/ajax-javascript-example/?page=3
+https://www.scrapethissite.com/pages/forms/ajax-javascript-example/?page=4
+https://www.scrapethissite.com/pages/forms/ajax-javascript-example/?page=5
+https://www.scrapethissite.com/pages/forms/ajax-javascript-example/?page=6
+https://www.scrapethissite.com/pages/forms/ajax-javascript-example/?page=7
+https://www.scrapethissite.com/pages/forms/ajax-javascript-example/?page=8
+https://www.scrapethissite.com/pages/forms/ajax-javascript-example/?page=9
+https://www.scrapethissite.com/pages/forms/ajax-javascript-example/?page=10

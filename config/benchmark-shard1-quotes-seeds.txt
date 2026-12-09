@@ -1,0 +1,13 @@
+# quotes.toscrape.com — shard 1 owner in 3-shard layout
+http://quotes.toscrape.com/page/1/
+http://quotes.toscrape.com/page/2/
+http://quotes.toscrape.com/page/3/
+http://quotes.toscrape.com/page/4/
+http://quotes.toscrape.com/page/5/
+http://quotes.toscrape.com/page/6/
+http://quotes.toscrape.com/page/7/
+http://quotes.toscrape.com/page/8/
+http://quotes.toscrape.com/page/9/
+http://quotes.toscrape.com/page/10/
+http://quotes.toscrape.com/tag/love/
+http://quotes.toscrape.com/tag/inspirational/

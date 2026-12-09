@@ -1,8 +1,10 @@
 #include "multi_http_client.hpp"
 #include <algorithm>
+#include <chrono>
 #include <curl/curl.h>
 #include <map>
 #include <stdexcept>
+#include <thread>
 #include <unordered_map>
 
 namespace net {
@@ -26,9 +28,7 @@ namespace {
         curl_easy_setopt(easy, CURLOPT_CONNECTTIMEOUT,   4L);       // 4s connect timeout
         curl_easy_setopt(easy, CURLOPT_ACCEPT_ENCODING,  "");       // Let curl handle gzip/deflate
         curl_easy_setopt(easy, CURLOPT_HTTP_VERSION,     CURL_HTTP_VERSION_2TLS); // Prefer HTTP/2
-        curl_easy_setopt(easy, CURLOPT_USERAGENT,
-            "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) "
-            "Chrome/120.0.0.0 Safari/537.36");
+        curl_easy_setopt(easy, CURLOPT_USERAGENT, "CrawlerBot/0.1");
         return easy;
     }
 }
@@ -107,7 +107,8 @@ std::vector<FetchResult> MultiHttpClient::fetch_batch(const std::vector<std::str
 
 StreamStats MultiHttpClient::fetch_stream(
     const std::function<std::optional<std::string>()>& next_url,
-    const std::function<void(FetchResult&&)>& on_complete) {
+    const std::function<void(FetchResult&&)>& on_complete,
+    const std::function<bool()>& should_stop) {
     struct Transfer {
         std::string url;
         std::string body;
@@ -166,18 +167,26 @@ StreamStats MultiHttpClient::fetch_stream(
         }
     };
 
-    fill_connections();
-    int still_running = 0;
-    curl_multi_perform(multi, &still_running);
-
-    while (!transfers.empty()) {
-        collect_completed();
+    for (;;) {
         fill_connections();
-        if (transfers.empty()) break;
+        if (transfers.empty()) {
+            if (should_stop()) break;
+            std::this_thread::sleep_for(std::chrono::milliseconds(1));
+            continue;
+        }
 
-        int numfds = 0;
-        curl_multi_poll(multi, nullptr, 0, 1000, &numfds);
+        int still_running = 0;
         curl_multi_perform(multi, &still_running);
+
+        while (!transfers.empty()) {
+            collect_completed();
+            fill_connections();
+            if (transfers.empty()) break;
+
+            int numfds = 0;
+            curl_multi_poll(multi, nullptr, 0, 1000, &numfds);
+            curl_multi_perform(multi, &still_running);
+        }
     }
 
     return stats;

@@ -27,12 +27,46 @@ endif()
 set(CURL_NO_CURL_CMAKE ON)
 find_package(CURL REQUIRED)
 find_package(Threads REQUIRED)
+find_package(ZLIB REQUIRED)
+find_package(OpenSSL REQUIRED)
+find_package(SQLite3)
+
+find_path(HIREDIS_INCLUDE_DIR hiredis/hiredis.h)
+find_library(HIREDIS_LIBRARY NAMES hiredis)
 
 include_directories(include src)
 
-add_executable(crawler
+set(CRAWLER_SOURCES
     src/main.cpp
     src/net/multi_http_client.cpp
+    src/core/sha256.cpp
+    src/coordination/etcd_peer_directory.cpp
+    src/discovery/common_crawl_source.cpp
 )
 
-target_link_libraries(crawler PRIVATE CURL::libcurl Threads::Threads)
+if(HIREDIS_LIBRARY AND HIREDIS_INCLUDE_DIR)
+    list(APPEND CRAWLER_SOURCES
+        src/frontier/redis_task_store.cpp
+        src/frontier/redis_frontier_drainer.cpp
+        src/frontier/redis_lease_reaper.cpp
+    )
+endif()
+
+if(SQLite3_FOUND)
+    list(APPEND CRAWLER_SOURCES src/frontier/sqlite_task_journal.cpp)
+endif()
+
+add_executable(crawler ${CRAWLER_SOURCES})
+
+target_link_libraries(crawler PRIVATE CURL::libcurl Threads::Threads ZLIB::ZLIB OpenSSL::Crypto)
+
+if(HIREDIS_LIBRARY AND HIREDIS_INCLUDE_DIR)
+    target_include_directories(crawler PRIVATE ${HIREDIS_INCLUDE_DIR})
+    target_link_libraries(crawler PRIVATE ${HIREDIS_LIBRARY})
+    target_compile_definitions(crawler PRIVATE CRAWLER_HAS_REDIS=1)
+endif()
+
+if(SQLite3_FOUND)
+    target_link_libraries(crawler PRIVATE SQLite3::SQLite3)
+    target_compile_definitions(crawler PRIVATE CRAWLER_HAS_SQLITE=1)
+endif()

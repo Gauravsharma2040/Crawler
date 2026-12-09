@@ -19,8 +19,12 @@ START_TS=$(date +%s%N)
 START_MEM=$(cat /proc/meminfo | grep MemAvailable | awk '{print $2}')
 
 # Run the crawler, capture stdout (JSONL) and stderr (logs) separately
-/app/build/crawler \
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+CRAWLER="${SCRIPT_DIR}/build/crawler"
+
+"$CRAWLER" \
     --keywords "$KEYWORDS" \
+    --search-seeds \
     --threads "$THREADS" \
     --max-fetches "$MAX_FETCHES" \
     > "$LOG_FILE" 2>&1

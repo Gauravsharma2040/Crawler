@@ -1,0 +1,5 @@
+# Shared membership for two crawler processes on one machine (use --node-id per process).
+epoch 1
+owner crawler-a
+shard crawler-a 0
+shard crawler-b 1

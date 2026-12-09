@@ -1,0 +1,20 @@
+# Depth crawl: genres + Tolkien / LOTR anchors (not the site homepage).
+# Genre listing pages (pagination where available)
+http://books.toscrape.com/catalogue/category/books/fantasy_19/index.html
+http://books.toscrape.com/catalogue/category/books/fantasy_19/page-2.html
+http://books.toscrape.com/catalogue/category/books/fantasy_19/page-3.html
+http://books.toscrape.com/catalogue/category/books/classics_6/index.html
+http://books.toscrape.com/catalogue/category/books/science-fiction_16/index.html
+http://books.toscrape.com/catalogue/category/books/mystery_3/index.html
+http://books.toscrape.com/catalogue/category/books/mystery_3/page-2.html
+http://books.toscrape.com/catalogue/category/books/historical-fiction_4/index.html
+http://books.toscrape.com/catalogue/category/books/historical-fiction_4/page-2.html
+http://books.toscrape.com/catalogue/category/books/fiction_10/index.html
+http://books.toscrape.com/catalogue/category/books/fiction_10/page-2.html
+http://books.toscrape.com/catalogue/category/books/fiction_10/page-3.html
+http://books.toscrape.com/catalogue/category/books/childrens_11/index.html
+http://books.toscrape.com/catalogue/category/books/young-adult_21/index.html
+# LOTR / Middle-earth entry points (catalogue page 28 + product detail pages)
+http://books.toscrape.com/catalogue/page-28.html
+http://books.toscrape.com/catalogue/the-hobbit-middle-earth-universe_447/index.html
+http://books.toscrape.com/catalogue/the-fellowship-of-the-ring-the-lord-of-the-rings-1_442/index.html

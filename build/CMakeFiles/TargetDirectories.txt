@@ -1,3 +1,3 @@
-/mnt/c/Users/Asus/Desktop/Crawler/build/CMakeFiles/crawler.dir
-/mnt/c/Users/Asus/Desktop/Crawler/build/CMakeFiles/edit_cache.dir
-/mnt/c/Users/Asus/Desktop/Crawler/build/CMakeFiles/rebuild_cache.dir
+/mnt/windows/Users/Asus/Desktop/Crawler/build/CMakeFiles/crawler.dir
+/mnt/windows/Users/Asus/Desktop/Crawler/build/CMakeFiles/edit_cache.dir
+/mnt/windows/Users/Asus/Desktop/Crawler/build/CMakeFiles/rebuild_cache.dir

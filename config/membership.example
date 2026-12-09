@@ -1,0 +1,6 @@
+# Crawl cluster membership (also store this blob in etcd key crawl/membership).
+# Per process: pass --node-id crawler-a or crawler-b (do not rely on a file "self" line).
+epoch 1
+owner crawler-a
+shard crawler-a 0
+shard crawler-b 1

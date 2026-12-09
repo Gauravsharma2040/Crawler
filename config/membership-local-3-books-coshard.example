@@ -1,0 +1,7 @@
+# Three OS processes cooperating on the same shard (books.toscrape.com owner).
+# Use with --cluster and the same seed file on every instance for shared Redis fetch.
+epoch 2
+owner crawler-a
+shard crawler-a 2
+shard crawler-b 2
+shard crawler-c 2

@@ -1,14 +1,56 @@
 [
 {
-  "directory": "/mnt/c/Users/Asus/Desktop/Crawler/build",
-  "command": "/usr/bin/c++  -I/mnt/c/Users/Asus/Desktop/Crawler/include -I/mnt/c/Users/Asus/Desktop/Crawler/src -O3 -DNDEBUG -O3 -flto -march=native -DNDEBUG -std=gnu++20 -o CMakeFiles/crawler.dir/src/main.cpp.o -c /mnt/c/Users/Asus/Desktop/Crawler/src/main.cpp",
-  "file": "/mnt/c/Users/Asus/Desktop/Crawler/src/main.cpp",
+  "directory": "/mnt/windows/Users/Asus/Desktop/Crawler/build",
+  "command": "/usr/lib64/ccache/c++ -DCRAWLER_HAS_REDIS=1 -DCRAWLER_HAS_SQLITE=1 -I/mnt/windows/Users/Asus/Desktop/Crawler/include -I/mnt/windows/Users/Asus/Desktop/Crawler/src -O3 -DNDEBUG -O3 -flto -march=native -DNDEBUG -std=gnu++20 -DWITH_GZFILEOP -o CMakeFiles/crawler.dir/src/main.cpp.o -c /mnt/windows/Users/Asus/Desktop/Crawler/src/main.cpp",
+  "file": "/mnt/windows/Users/Asus/Desktop/Crawler/src/main.cpp",
   "output": "CMakeFiles/crawler.dir/src/main.cpp.o"
 },
 {
-  "directory": "/mnt/c/Users/Asus/Desktop/Crawler/build",
-  "command": "/usr/bin/c++  -I/mnt/c/Users/Asus/Desktop/Crawler/include -I/mnt/c/Users/Asus/Desktop/Crawler/src -O3 -DNDEBUG -O3 -flto -march=native -DNDEBUG -std=gnu++20 -o CMakeFiles/crawler.dir/src/net/multi_http_client.cpp.o -c /mnt/c/Users/Asus/Desktop/Crawler/src/net/multi_http_client.cpp",
-  "file": "/mnt/c/Users/Asus/Desktop/Crawler/src/net/multi_http_client.cpp",
+  "directory": "/mnt/windows/Users/Asus/Desktop/Crawler/build",
+  "command": "/usr/lib64/ccache/c++ -DCRAWLER_HAS_REDIS=1 -DCRAWLER_HAS_SQLITE=1 -I/mnt/windows/Users/Asus/Desktop/Crawler/include -I/mnt/windows/Users/Asus/Desktop/Crawler/src -O3 -DNDEBUG -O3 -flto -march=native -DNDEBUG -std=gnu++20 -DWITH_GZFILEOP -o CMakeFiles/crawler.dir/src/net/multi_http_client.cpp.o -c /mnt/windows/Users/Asus/Desktop/Crawler/src/net/multi_http_client.cpp",
+  "file": "/mnt/windows/Users/Asus/Desktop/Crawler/src/net/multi_http_client.cpp",
   "output": "CMakeFiles/crawler.dir/src/net/multi_http_client.cpp.o"
+},
+{
+  "directory": "/mnt/windows/Users/Asus/Desktop/Crawler/build",
+  "command": "/usr/lib64/ccache/c++ -DCRAWLER_HAS_REDIS=1 -DCRAWLER_HAS_SQLITE=1 -I/mnt/windows/Users/Asus/Desktop/Crawler/include -I/mnt/windows/Users/Asus/Desktop/Crawler/src -O3 -DNDEBUG -O3 -flto -march=native -DNDEBUG -std=gnu++20 -DWITH_GZFILEOP -o CMakeFiles/crawler.dir/src/core/sha256.cpp.o -c /mnt/windows/Users/Asus/Desktop/Crawler/src/core/sha256.cpp",
+  "file": "/mnt/windows/Users/Asus/Desktop/Crawler/src/core/sha256.cpp",
+  "output": "CMakeFiles/crawler.dir/src/core/sha256.cpp.o"
+},
+{
+  "directory": "/mnt/windows/Users/Asus/Desktop/Crawler/build",
+  "command": "/usr/lib64/ccache/c++ -DCRAWLER_HAS_REDIS=1 -DCRAWLER_HAS_SQLITE=1 -I/mnt/windows/Users/Asus/Desktop/Crawler/include -I/mnt/windows/Users/Asus/Desktop/Crawler/src -O3 -DNDEBUG -O3 -flto -march=native -DNDEBUG -std=gnu++20 -DWITH_GZFILEOP -o CMakeFiles/crawler.dir/src/coordination/etcd_peer_directory.cpp.o -c /mnt/windows/Users/Asus/Desktop/Crawler/src/coordination/etcd_peer_directory.cpp",
+  "file": "/mnt/windows/Users/Asus/Desktop/Crawler/src/coordination/etcd_peer_directory.cpp",
+  "output": "CMakeFiles/crawler.dir/src/coordination/etcd_peer_directory.cpp.o"
+},
+{
+  "directory": "/mnt/windows/Users/Asus/Desktop/Crawler/build",
+  "command": "/usr/lib64/ccache/c++ -DCRAWLER_HAS_REDIS=1 -DCRAWLER_HAS_SQLITE=1 -I/mnt/windows/Users/Asus/Desktop/Crawler/include -I/mnt/windows/Users/Asus/Desktop/Crawler/src -O3 -DNDEBUG -O3 -flto -march=native -DNDEBUG -std=gnu++20 -DWITH_GZFILEOP -o CMakeFiles/crawler.dir/src/discovery/common_crawl_source.cpp.o -c /mnt/windows/Users/Asus/Desktop/Crawler/src/discovery/common_crawl_source.cpp",
+  "file": "/mnt/windows/Users/Asus/Desktop/Crawler/src/discovery/common_crawl_source.cpp",
+  "output": "CMakeFiles/crawler.dir/src/discovery/common_crawl_source.cpp.o"
+},
+{
+  "directory": "/mnt/windows/Users/Asus/Desktop/Crawler/build",
+  "command": "/usr/lib64/ccache/c++ -DCRAWLER_HAS_REDIS=1 -DCRAWLER_HAS_SQLITE=1 -I/mnt/windows/Users/Asus/Desktop/Crawler/include -I/mnt/windows/Users/Asus/Desktop/Crawler/src -O3 -DNDEBUG -O3 -flto -march=native -DNDEBUG -std=gnu++20 -DWITH_GZFILEOP -o CMakeFiles/crawler.dir/src/frontier/redis_task_store.cpp.o -c /mnt/windows/Users/Asus/Desktop/Crawler/src/frontier/redis_task_store.cpp",
+  "file": "/mnt/windows/Users/Asus/Desktop/Crawler/src/frontier/redis_task_store.cpp",
+  "output": "CMakeFiles/crawler.dir/src/frontier/redis_task_store.cpp.o"
+},
+{
+  "directory": "/mnt/windows/Users/Asus/Desktop/Crawler/build",
+  "command": "/usr/lib64/ccache/c++ -DCRAWLER_HAS_REDIS=1 -DCRAWLER_HAS_SQLITE=1 -I/mnt/windows/Users/Asus/Desktop/Crawler/include -I/mnt/windows/Users/Asus/Desktop/Crawler/src -O3 -DNDEBUG -O3 -flto -march=native -DNDEBUG -std=gnu++20 -DWITH_GZFILEOP -o CMakeFiles/crawler.dir/src/frontier/redis_frontier_drainer.cpp.o -c /mnt/windows/Users/Asus/Desktop/Crawler/src/frontier/redis_frontier_drainer.cpp",
+  "file": "/mnt/windows/Users/Asus/Desktop/Crawler/src/frontier/redis_frontier_drainer.cpp",
+  "output": "CMakeFiles/crawler.dir/src/frontier/redis_frontier_drainer.cpp.o"
+},
+{
+  "directory": "/mnt/windows/Users/Asus/Desktop/Crawler/build",
+  "command": "/usr/lib64/ccache/c++ -DCRAWLER_HAS_REDIS=1 -DCRAWLER_HAS_SQLITE=1 -I/mnt/windows/Users/Asus/Desktop/Crawler/include -I/mnt/windows/Users/Asus/Desktop/Crawler/src -O3 -DNDEBUG -O3 -flto -march=native -DNDEBUG -std=gnu++20 -DWITH_GZFILEOP -o CMakeFiles/crawler.dir/src/frontier/redis_lease_reaper.cpp.o -c /mnt/windows/Users/Asus/Desktop/Crawler/src/frontier/redis_lease_reaper.cpp",
+  "file": "/mnt/windows/Users/Asus/Desktop/Crawler/src/frontier/redis_lease_reaper.cpp",
+  "output": "CMakeFiles/crawler.dir/src/frontier/redis_lease_reaper.cpp.o"
+},
+{
+  "directory": "/mnt/windows/Users/Asus/Desktop/Crawler/build",
+  "command": "/usr/lib64/ccache/c++ -DCRAWLER_HAS_REDIS=1 -DCRAWLER_HAS_SQLITE=1 -I/mnt/windows/Users/Asus/Desktop/Crawler/include -I/mnt/windows/Users/Asus/Desktop/Crawler/src -O3 -DNDEBUG -O3 -flto -march=native -DNDEBUG -std=gnu++20 -DWITH_GZFILEOP -o CMakeFiles/crawler.dir/src/frontier/sqlite_task_journal.cpp.o -c /mnt/windows/Users/Asus/Desktop/Crawler/src/frontier/sqlite_task_journal.cpp",
+  "file": "/mnt/windows/Users/Asus/Desktop/Crawler/src/frontier/sqlite_task_journal.cpp",
+  "output": "CMakeFiles/crawler.dir/src/frontier/sqlite_task_journal.cpp.o"
 }
 ]

@@ -1,0 +1,9 @@
+# Hosts owned by shard 0 in a 3-shard FNV layout (httpbin.org).
+http://httpbin.org/forms/post
+http://httpbin.org/html
+http://httpbin.org/links/5/0
+http://httpbin.org/links/10/0
+http://httpbin.org/links/10/5
+http://httpbin.org/relative-redirect/3
+http://httpbin.org/redirect/3
+http://httpbin.org/stream/10

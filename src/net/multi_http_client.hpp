@@ -40,7 +40,8 @@ public:
     // waiting for an entire batch to finish.
     StreamStats fetch_stream(
         const std::function<std::optional<std::string>()>& next_url,
-        const std::function<void(FetchResult&&)>& on_complete);
+        const std::function<void(FetchResult&&)>& on_complete,
+        const std::function<bool()>& should_stop);
 
 private:
     void* multi_handle_; // CURLM*

@@ -1,0 +1,6 @@
+# Three crawler processes on one machine (--node-id per process).
+epoch 2
+owner crawler-a
+shard crawler-a 0
+shard crawler-b 1
+shard crawler-c 2
