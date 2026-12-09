@@ -1,5 +1,32 @@
 # Distributed Crawler Implementation Plan
 
+## Implementation status (2026-12-09)
+
+| Area | Status | Location / notes |
+|------|--------|------------------|
+| Multi-node in one process | **Done** | `--nodes`, `LocalNodeFrontier`, `HostGovernor`, `NodeFrontierScheduler` |
+| Parse/output off fetch path | **Done** | `parse_queue`, `AsyncJsonlSink`, `AsyncLogSink` |
+| Pluggable URL sources | **Done** | `UrlGeneratorPipeline`, Common Crawl, sitemaps, wordlist, file, search |
+| URL canonicalization + fingerprint | **Done** | `canonical_fingerprint.hpp`, OpenSSL SHA-256 |
+| Ownership interfaces | **Done** | `PeerDirectory`, `OwnershipRouter`, `TaskStore` |
+| Fixed membership | **Done** | `config/membership*.example`, `FixedPeerDirectory`, `membership_text.hpp` |
+| etcd membership (optional) | **Done** | `EtcdPeerDirectory` |
+| Redis durable frontier | **Done** | `RedisTaskStore`, leases, drainer, reaper |
+| Multi-process cluster (`--cluster`) | **Done** | Cross-shard enqueue, `crawl:global:seen`, `ClusterCoordinator` |
+| Instance / machine identity | **Done** | `InstanceIdentity`, metrics `instance_id` / `machine_id` / `cluster_owner` |
+| SQLite task journal | **Done** | `--state-db`, `JournalingTaskStore` when enabled at build |
+| Stream metrics | **Done** | `StreamMetricsReporter`, `CrawlMetrics` |
+| Local cluster scripts + benchmarks | **Done** | `scripts/run-local-cluster*.sh`, `docs/benchmarks.md` |
+| Shared cross-process `HostGovernor` | **Not started** | Per-process politeness only today |
+| Cluster owner orchestration | **Stub** | `owner` line + `is_cluster_owner`; no control plane yet |
+| Multi-host deployment | **Planned** | Same binaries; membership + Redis reachable across machines |
+| Automated tests (lease, cluster) | **Partial** | Manual/scripted benchmarks; few unit tests |
+| Optional DHT | **Deferred** | Phase 3; fixed membership + Redis first |
+
+**Benchmark snapshot:** single-process books.toscrape **~76 RPS**; three cooperative OS processes on one books shard **~99 combined RPS** (`CRAWLER_LAYOUT=cooperative`). See `docs/benchmarks.md`.
+
+---
+
 ## Goal
 
 Evolve this C++ crawler from a single-process crawler with manually assigned
@@ -14,31 +41,19 @@ a control and ownership layer; it is not itself a work queue or a substitute
 for durable URL-task storage. Fixed ownership with a durable frontier may be
 sufficient without a DHT.
 
-## Current baseline and gaps
+## Current baseline and remaining gaps
 
-- `src/main.cpp` owns the frontier, deduplication, shard assignment, URL
-  discovery, fetch completion, parsing, and output in one process. The local
-  simulation now has `--nodes` logical owners, each with a separate bounded
-  MPMC queue and deduplication set; fetch threads are distributed across
-  those owners.
-- Each fetch worker owns a `MultiHttpClient` and its libcurl multi handle.
-  Requests are non-blocking within that worker, but the completion callback
-  parses HTML and emits output inline, so parsing/output can stall that
-  worker's network event loop.
-- `--shard-id` / `--total-shards` partition work using a deterministic site
-  hash, and `--nodes` routes accepted URLs to a logical owner in this process.
-  This makes local ownership behavior reproducible, but it is still static
-  configuration, not peer discovery, durable ownership, or a DHT. Use a
-  cryptographic ownership hash and versioned membership before relying on
-  persisted or cross-version routing.
-- `RingBufferQueue` and `ShardedSet` are in-memory and disappear on restart.
-  Queue insertion results are not consistently handled; a full queue must
-  never silently lose discovered URLs.
-- Seed generation currently enumerates keyword combinations and builds URLs
-  for a hard-coded list of search providers. It is not a general, extensible
-  source of crawl URLs.
-- The implementation has no cross-process deduplication, task leases,
-  membership changes, retry persistence, or host-wide politeness enforcement.
+**Implemented:** `main.cpp` still centralizes wiring, but responsibilities are split across frontier, discovery, coordination, output, and metrics packages. Fetch workers enqueue parse work; URL generation is a multi-source pipeline; optional Redis/SQLite back task state; `--cluster` enables multi-process crawl with shared dedupe and shard-aware enqueue. Architecture detail: `architecture.md`.
+
+**Remaining gaps:**
+
+- **Host politeness across processes** — `HostGovernor` is per OS process. Multiple instances on the same shard (cooperative layout) can exceed intended per-host limits unless Redis-backed governor or owner-side scheduling is added.
+- **Non-owner process lifecycle** — Instances on shards that do not own the seeded host idle-exit soon after discovery; acceptable for seeding-only roles, but cluster benchmarks need cooperative membership or partitioned per-shard seeds (`scripts/run-local-cluster-3-books.sh`).
+- **Partitioned benchmark shard 0** — `httpbin.org` seeds stall after low fetch counts; replace seeds or fix candidate→enqueue backpressure for small HTML hubs.
+- **Membership churn** — Fixed epoch in file/etcd; no automatic rebalancing or in-flight handoff (Phase 3+).
+- **Exactly-once fetch** — At-least-once via leases; duplicates bounded but not zero under reclaim races without stronger idempotency at output sink.
+- **DHT** — Still optional future work; not required for current Redis + fixed membership path.
+- **Test coverage** — Lease expiry, cross-shard enqueue, and membership validation lack automated regression tests.
 
 ## Target architecture
 
@@ -151,25 +166,16 @@ and metrics can distinguish lost work, duplicate work, and stalled workers.
 
 ### Phase 1 — Reliable single-node pipeline
 
-- Add an in-process multi-node simulation: one bounded URL queue and local
-  dedupe state per logical node; route seeds and discovered URLs by a stable
-  site key; distribute the configured fetch threads across node owners.
-- Ensure each site key maps to one logical owner so node simulations cannot
-  independently fetch the same site's URL set. Keep this explicitly distinct
-  from cross-process coordination or durable task ownership.
+**Status: largely complete** (benchmarks: `benchmark-books-toscrape.sh`, ~76 RPS single-host).
 
-- Separate frontier, scheduler, fetch, parse, and output responsibilities
-  behind narrow interfaces.
-- Keep one libcurl multi handle confined to each fetch event-loop thread.
-- Move parsing and output off fetch callbacks into bounded queues.
-- Make full-queue behavior explicit with backpressure and surfaced errors;
-  remove unchecked enqueue outcomes and idle busy polling.
-- Add URL canonicalization and a configurable `UrlSource` interface. Preserve
-  explicit seeds; keep search-query sources opt-in and configurable.
-- Persist frontier/task state locally, including leases or recoverable
-  in-progress work, and make retries idempotent.
-- Add tests for shutdown/drain, queue saturation, duplicate discoveries,
-  redirects, relative links, and worker exceptions.
+- [x] In-process multi-node simulation (`--nodes`).
+- [x] Frontier, scheduler, fetch, parse, output separation.
+- [x] One `CURLM` per fetch thread; parse/output off hot path.
+- [x] Backpressure on bounded queues; metrics for queue-full.
+- [x] `UrlSource` pipeline and canonical fingerprints.
+- [x] Redis and SQLite durability options.
+
+**Remaining for exit:** automated tests (shutdown/drain, queue saturation, redirects); optional default-on SQLite in ops docs.
 
 **Exit criteria:** a local crawl can saturate fetch connections while parse
 workers run independently; it resumes after process restart without silently
@@ -177,17 +183,25 @@ losing queued work.
 
 ### Phase 2 — Multi-process workers with fixed ownership
 
-- Add node identity, configuration-based peer membership, and stable
-  hostname-to-owner mapping using a cryptographic hash.
-- Introduce a peer transport and owner APIs for enqueue, claim/lease, renew,
-  complete, and retry. Start with fixed membership; do not yet support
-  automatic rebalancing.
-- Keep per-host politeness decisions at the hostname owner and enforce
-  idempotent task IDs across retries and network reconnects.
-- Add a local single-node implementation of the same ownership/task-store
-  interfaces.
+**Status: in production on one machine; multi-host wiring next.**
 
-**Exit criteria:** multiple processes crawl disjoint host partitions, recover
+- [x] Node identity (`--node-id`, `InstanceIdentity`, metrics).
+- [x] Fixed membership file + optional etcd; FNV hostname sharding + SHA-256 task IDs.
+- [x] Redis enqueue / claim / complete / requeue / lease reaper.
+- [x] `--cluster` cross-shard discovery enqueue + global seen set.
+- [x] Local `TaskStore` implementing same interfaces.
+- [x] Benchmark layouts: cooperative (same shard) vs partitioned (one host per shard).
+
+**Next steps (ordered):**
+
+1. **Redis-backed `HostGovernor` (or owner-side rate tokens)** so cooperative multi-process runs respect one politeness budget per host.
+2. **Cluster owner role** — owner instance coordinates seeding, metrics aggregation, or rolling restarts (`owner` in membership is already parsed).
+3. **Multi-host runbook** — Redis/etcd reachable on LAN; same `scripts/` with distinct `machine_id`; firewall and `redis-url` documented.
+4. **Idle/shutdown policy** — optional `--cluster-stay-alive` for non-fetching peers (metrics sidecars) until owner signals drain.
+5. **Regression tests** — two-process Redis fixture in CI (claim, reclaim, cross-shard enqueue).
+6. **Fix partitioned shard-0 benchmark** — richer sandbox host on shard 0 or enqueue tuning.
+
+**Exit criteria:** multiple processes crawl disjoint host partitions (or cooperative same-host with shared politeness), recover
 leases after a worker is stopped, and do not lose or permanently strand URLs
 during peer disconnection.
 
@@ -233,7 +247,8 @@ failure, and rebalancing without manual task reconstruction.
   request intervals across all workers assigned to the same hostname.
 - **Performance:** compare single-node throughput and resource use to the
   baseline, then measure scale-out efficiency, tail latency, duplicate rate,
-  and DHT overhead at increasing node counts.
+  and DHT overhead at increasing node counts. **Recorded runs:** `docs/benchmarks.md`
+  (single-node ~76 RPS books; 3× cooperative ~99 combined RPS).
 
 ## Key design guardrails
 
